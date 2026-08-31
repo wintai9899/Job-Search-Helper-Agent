@@ -13,11 +13,12 @@ from src.api.dependencies import verify_credentials
 async def lifespan(app: FastAPI):
     """Application Life Span"""
     print("[Server] Initialising server...")
+    # TODO
     # try:
     #     from src.llm import init_llm
     #     init_llm()
     # except Exception as e:
-    #     print(f"[Server] LLM 初始化失败: {e}")
+    #     print(f"[Server] LLM failed to start: {e}")
     print("[Server] Server Initiliasing succeeded")
 
     yield
@@ -44,3 +45,8 @@ templates = Jinja2Templates(directory="templates")
 async def index(request: Request):
     """Home Page"""
     return templates.TemplateResponse(request, "index.html", {})
+
+
+
+
+    
